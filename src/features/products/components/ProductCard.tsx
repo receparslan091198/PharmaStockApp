@@ -5,6 +5,7 @@ import { View } from "react-native";
 type ProductCardProps = {
   product: Product;
 };
+
 export function ProductCard({ product }: ProductCardProps) {
   return (
     <View
@@ -14,19 +15,18 @@ export function ProductCard({ product }: ProductCardProps) {
         padding: 16,
         borderWidth: 1,
         borderColor: "#e5e7eb",
-        marginBottom: 12,
       }}
     >
-      <AppText style={{ fontSize: 18, fontWeight: "700" }}>
+      <AppText style={{ fontSize: 16, fontWeight: "700" }}>
         {product.name}
       </AppText>
 
       <AppText style={{ marginTop: 6, color: "#6b7280" }}>
-        Category: {product.category}
+        {product.category}
       </AppText>
 
       <AppText style={{ marginTop: 6 }}>
-        Price: ₺{product.price}
+        ₺{product.price}
       </AppText>
 
       <AppText
@@ -38,6 +38,18 @@ export function ProductCard({ product }: ProductCardProps) {
       >
         Stock: {product.stock}
       </AppText>
+
+      {product.isDiscounted && (
+        <AppText style={{ marginTop: 6, color: "#2563eb", fontWeight: "600" }}>
+          Kampanyalı
+        </AppText>
+      )}
+
+      {product.requiresPrescription && (
+        <AppText style={{ marginTop: 6, color: "#7c3aed", fontWeight: "600" }}>
+          Reçete Gerekli
+        </AppText>
+      )}
     </View>
   );
 }
