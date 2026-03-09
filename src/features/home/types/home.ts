@@ -9,4 +9,5 @@ export type ProductCategorySection = {
 export type CategorySectionRowProps = {
   section: ProductCategorySection;
   onPressSeeAll?: (sectionId: string) => void;
+  clickedItem?: (clicedItemId: String) => void;
 };

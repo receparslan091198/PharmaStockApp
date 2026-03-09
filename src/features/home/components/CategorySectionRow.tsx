@@ -7,6 +7,10 @@ export function CategorySectionRow({
   section,
   onPressSeeAll,
 }: CategorySectionRowProps) {
+  function productName(productId: String, name: String): void {
+    throw new Error("Function not implemented.");
+  }
+
   return (
     <View style={{ marginBottom: 24 }}>
       <View
@@ -35,7 +39,12 @@ export function CategorySectionRow({
         keyExtractor={(item) => `${section.id}-${item.id}`}
         renderItem={({ item }) => (
           <View style={{ width: 220, marginRight: 12 }}>
-            <ProductCard product={item} />
+            <ProductCard
+              product={item}
+              onPress={() => {
+                console.log(item.id, item.name);
+              }}
+            />
           </View>
         )}
       />

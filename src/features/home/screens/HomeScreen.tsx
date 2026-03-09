@@ -3,6 +3,8 @@ import { CategorySectionRow } from "@/src/features/home/components/CategorySecti
 import { homeSectionsMock } from "@/src/mocks/home-sections.mock";
 import { FlatList } from "react-native";
 
+//KeyExtractor prevents items from being mixed up.
+//onPressSeeAll aslında bizim highorder fun
 export function HomeScreen() {
   return (
     <ScreenContainer>
